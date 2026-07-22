@@ -12,10 +12,10 @@ const iniciarOuPausarBtIcone = document.querySelector("#start-pause img");
 const tempoNaTela = document.querySelector("#timer");
 
 // Áudios
-const musica = new Audio("./sons/luna-rise-part-one.mp3");
-const audioPlay = new Audio("./sons/play.wav");
-const audioPausa = new Audio("./sons/pause.mp3");
-const audioTempoFinalizado = new Audio("./sons/beep.mp3");
+const musica = new Audio("/sons/luna-rise-part-one.mp3");
+const audioPlay = new Audio("/sons/play.wav");
+const audioPausa = new Audio("/sons/pause.mp3");
+const audioTempoFinalizado = new Audio("/sons/beep.mp3");
 
 let tempoDecorridoEmSegundos = 1500;
 let intervaloId = null;
