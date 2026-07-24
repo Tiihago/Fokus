@@ -12,21 +12,25 @@ const iniciarOuPausarBtIcone = document.querySelector("#start-pause img");
 const tempoNaTela = document.querySelector("#timer");
 
 // Áudios
-const musica = new Audio("/sons/luna-rise-part-one.mp3");
-const audioPlay = new Audio("/sons/play.wav");
-const audioPausa = new Audio("/sons/pause.mp3");
-const audioTempoFinalizado = new Audio("/sons/beep.mp3");
+const musica = new Audio("./sons/luna-rise-part-one.mp3");
+const audioPlay = new Audio("./sons/play.wav");
+const audioPausa = new Audio("./sons/pause.mp3");
+const audioTempoFinalizado = new Audio("./sons/beep.mp3");
 
 let tempoDecorridoEmSegundos = 1500;
 let intervaloId = null;
 
 musica.loop = true;
 
+// Liga e desliga a música
 musicaFocoInput.addEventListener("change", () => {
-  if (musica.paused) {
-    musica.play();
+  if (musicaFocoInput.checked) {
+    musica.play().catch((erro) => {
+      console.error("Erro ao reproduzir a música:", erro);
+    });
   } else {
     musica.pause();
+    musica.currentTime = 0;
   }
 });
 
@@ -61,23 +65,23 @@ function alterarContexto(contexto) {
   switch (contexto) {
     case "foco":
       titulo.innerHTML = `
-                Otimize sua produtividade,<br>
-                <strong class="app__title-strong">mergulhe no que importa.</strong>
-            `;
+        Otimize sua produtividade,<br>
+        <strong class="app__title-strong">mergulhe no que importa.</strong>
+      `;
       break;
 
     case "descanso-curto":
       titulo.innerHTML = `
-                Que tal dar uma respirada?
-                <strong class="app__title-strong">Faça uma pausa curta!</strong>
-            `;
+        Que tal dar uma respirada?<br>
+        <strong class="app__title-strong">Faça uma pausa curta!</strong>
+      `;
       break;
 
     case "descanso-longo":
       titulo.innerHTML = `
-                Hora de voltar à superfície.
-                <strong class="app__title-strong">Faça uma pausa longa.</strong>
-            `;
+        Hora de voltar à superfície.<br>
+        <strong class="app__title-strong">Faça uma pausa longa.</strong>
+      `;
       break;
   }
 }
@@ -113,7 +117,6 @@ function iniciarOuPausar() {
 
 function zerar() {
   clearInterval(intervaloId);
-
   intervaloId = null;
 
   iniciarOuPausarBt.textContent = "Começar";
